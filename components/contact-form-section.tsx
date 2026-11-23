@@ -103,21 +103,21 @@ export default function ContactFormSection() {
       const message = [
         waitingList
           ? "Bonjour, je souhaite être inscrit·e sur la liste d’attente de la prochaine session de formation laser auriculaire."
-          : BOOKING_MESSAGE,
-        "",
+          : BOOKING_MESSAGE, 
+        "", 
         `Nom : ${parsedLead.data.name}`,
         `Profession : ${parsedLead.data.profession}`,
         `Ville : ${parsedLead.data.city}`,
         `Cabinet / centre : ${parsedLead.data.organization}`,
         `Téléphone WhatsApp : ${parsedLead.data.whatsapp}`,
         ...(parsedLead.data.email ? [`E-mail : ${parsedLead.data.email}`] : []),
-      ].join("\n");
+      ].join("\n"); 
       const whatsappNumber = FORM_WHATSAPP_NUMBER;
       void trackConversion("form_submit");
       const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
       setConfirmation({ whatsappUrl, waitingList });
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    },
+    }, 
   });
 
   return (
