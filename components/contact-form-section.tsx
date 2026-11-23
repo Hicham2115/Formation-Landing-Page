@@ -18,7 +18,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { BOOKING_MESSAGE, phone } from "@/lib/site";
+import { BOOKING_MESSAGE, FORM_WHATSAPP_NUMBER, phone } from "@/lib/site";
 import { trackConversion } from "@/lib/analytics";
 import {
   citySchema,
@@ -72,32 +72,33 @@ export default function ContactFormSection() {
       });
       if (!parsedLead.success) return;
 
-      setToastMessage(null);
-      setIsSubmitting(true);
-      try {
-        const response = await fetch("/api/leads", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(parsedLead.data),
-        });
-        const payload = (await response.json().catch(() => ({}))) as {
-          error?: string;
-        };
-        if (!response.ok) {
-          throw new Error(
-            payload.error ?? "Impossible d’enregistrer votre demande.",
-          );
-        }
-      } catch (error) {
-        setToastMessage(
-          error instanceof Error && error.message !== "Failed to fetch"
-            ? error.message
-            : "Votre demande n’a pas pu être enregistrée. Vérifiez votre connexion puis réessayez.",
-        );
-        return;
-      } finally {
-        setIsSubmitting(false);
-      }
+      // Google Sheets logic disabled — leads now go to WhatsApp only.
+      // setToastMessage(null);
+      // setIsSubmitting(true);
+      // try {
+      //   const response = await fetch("/api/leads", {
+      //     method: "POST",
+      //     headers: { "Content-Type": "application/json" },
+      //     body: JSON.stringify(parsedLead.data),
+      //   });
+      //   const payload = (await response.json().catch(() => ({}))) as {
+      //     error?: string;
+      //   };
+      //   if (!response.ok) {
+      //     throw new Error(
+      //       payload.error ?? "Impossible d’enregistrer votre demande.",
+      //     );
+      //   }
+      // } catch (error) {
+      //   setToastMessage(
+      //     error instanceof Error && error.message !== "Failed to fetch"
+      //       ? error.message
+      //       : "Votre demande n’a pas pu être enregistrée. Vérifiez votre connexion puis réessayez.",
+      //   );
+      //   return;
+      // } finally {
+      //   setIsSubmitting(false);
+      // }
 
       const message = [
         waitingList
@@ -111,12 +112,11 @@ export default function ContactFormSection() {
         `Téléphone WhatsApp : ${parsedLead.data.whatsapp}`,
         ...(parsedLead.data.email ? [`E-mail : ${parsedLead.data.email}`] : []),
       ].join("\n");
-      const whatsappNumber = phone.replace(/\D/g, "");
+      const whatsappNumber = FORM_WHATSAPP_NUMBER;
       void trackConversion("form_submit");
-      setConfirmation({
-        whatsappUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
-        waitingList,
-      });
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      setConfirmation({ whatsappUrl, waitingList });
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     },
   });
 
@@ -369,7 +369,7 @@ export default function ContactFormSection() {
             et les modalités de paiement.
           </p>
           <button
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-full bg-white px-5 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             type="submit"
             disabled={isSubmitting}
           >
@@ -443,7 +443,7 @@ export default function ContactFormSection() {
             </SheetDescription>
           </SheetHeader>
           <button
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             type="button"
             onClick={() => {
               form.reset();
