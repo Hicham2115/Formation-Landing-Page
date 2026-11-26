@@ -16,9 +16,9 @@ const facts = [
     detail: "Des bases théoriques jusqu’aux protocoles présentés.",
   },
   {
-    value: "3 000",
-    accessibleValue: "3 000 dirhams HT",
-    unit: "DH HT",
+    value: "3 600",
+    accessibleValue: "3 600 dirhams TTC",
+    unit: "DH TTC",
     title: "Tarif de la formation",
     detail: "Déjeuner, certificat, supervision et suivi inclus.",
   },

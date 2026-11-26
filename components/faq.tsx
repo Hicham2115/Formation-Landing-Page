@@ -4,7 +4,7 @@ import Label from "@/components/section-label";
 const faqs = [
   [
     "Quel est le tarif de la formation ?",
-    "Le tarif est de 3 000 DH HT. Il comprend la journée de formation, le déjeuner, le certificat, la supervision et le suivi.",
+    "Le tarif est de 3 600 DH TTC. Il comprend la journée de formation, le déjeuner, le certificat, la supervision et le suivi.",
   ],
   [
     "Comment se passe le paiement ?",

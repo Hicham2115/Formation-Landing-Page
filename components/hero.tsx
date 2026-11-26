@@ -64,7 +64,7 @@ export default function Hero() {
           ["FORMAT", "1 journée"],
           ["DATE", "28.11.2026"],
           ["LIEU", "Mohammedia"],
-          ["INVESTISSEMENT", "3 000 DH HT"],
+          ["INVESTISSEMENT", "3 600 DH TTC"],
         ].map(([label, value]) => (
           <div className="bg-[#fafafa] px-4 py-5 sm:px-6 sm:py-6" key={label}>
             <span className="flex items-center gap-2 text-[9px] font-semibold tracking-[.16em] text-neutral-500">

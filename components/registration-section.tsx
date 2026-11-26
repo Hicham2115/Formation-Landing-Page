@@ -75,11 +75,11 @@ export default function RegistrationSection() {
           <div className="mt-7 space-y-0 text-sm text-ink">
             <div className="flex items-start justify-between gap-4 border-t border-divider py-4">
               <span className="max-w-[72%] leading-6">Formation · 1 journée, déjeuner, certificat international, supervision et suivi</span>
-              <strong className="shrink-0">3 000 DH HT</strong>
+              <strong className="shrink-0">3 600 DH TTC</strong>
             </div>
             <div className="flex items-center justify-between gap-4 border-y-2 border-ink py-4 text-base">
               <strong>TOTAL</strong>
-              <strong>{new Intl.NumberFormat("fr-MA").format(COURSE_PRICE)} DH HT</strong>
+              <strong>{new Intl.NumberFormat("fr-MA").format(COURSE_PRICE)} DH TTC</strong>
             </div>
           </div>
           <ul className="my-6 space-y-3 text-sm leading-6 text-ink">
