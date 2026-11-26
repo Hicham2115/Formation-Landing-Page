@@ -4,7 +4,10 @@ import { leadSchema } from "@/lib/lead-schema";
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) {
-    return NextResponse.json({ error: "Requête non autorisée." }, { status: 403 });
+    return NextResponse.json(
+      { error: "Requête non autorisée." },
+      { status: 403 },
+    );
   }
 
   let body: unknown;
@@ -16,38 +19,50 @@ export async function POST(request: Request) {
 
   const parsedLead = leadSchema.safeParse(body);
   if (!parsedLead.success) {
-    return NextResponse.json({ error: "Vérifiez les champs du formulaire." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Vérifiez les champs du formulaire." },
+      { status: 400 },
+    );
   }
 
-  const scriptUrl = process.env.GOOGLE_APPS_SCRIPT_WEB_APP_URL;
-  if (!scriptUrl) {
+  const crmUrl = process.env.CRM_INTAKE_URL;
+  const crmSecret = process.env.CRM_INTAKE_SECRET;
+  if (!crmUrl || !crmSecret) {
     return NextResponse.json(
-      { error: "La connexion Google Sheets n’est pas configurée. Ajoutez l’URL Apps Script au fichier .env.local." },
+      { error: "Le CRM n’est pas configuré." },
       { status: 503 },
     );
   }
 
+  const lead = parsedLead.data;
+
   try {
-    const scriptResponse = await fetch(scriptUrl, {
+    const crmResponse = await fetch(crmUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(parsedLead.data),
+      headers: {
+        "Content-Type": "application/json",
+        "X-Intake-Secret": crmSecret,
+      },
+      body: JSON.stringify({
+        name: lead.name,
+        phone: lead.whatsapp,
+        email: lead.email || undefined,
+        service: lead.intent,
+        profession: lead.profession,
+        city: lead.city,
+        organization: lead.organization,
+        landing_page: request.headers.get("referer") ?? undefined,
+      }),
       cache: "no-store",
-      redirect: "follow",
     });
 
-    if (!scriptResponse.ok) throw new Error("Apps Script request failed.");
-
-    const result: unknown = await scriptResponse.json();
-    if (!result || typeof result !== "object" || !("ok" in result) || result.ok !== true) {
-      throw new Error("Apps Script did not confirm the lead append.");
-    }
+    if (!crmResponse.ok) throw new Error(`CRM responded ${crmResponse.status}`);
 
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
-    console.error("Lead submission failed:", error);
+    console.error("CRM submission failed:", error);
     return NextResponse.json(
-      { error: "Impossible d’enregistrer votre demande pour le moment." },
+      { error: "Impossible d’enregistrer votre demande." },
       { status: 502 },
     );
   }

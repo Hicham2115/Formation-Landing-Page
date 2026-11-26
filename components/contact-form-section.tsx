@@ -100,6 +100,18 @@ export default function ContactFormSection() {
       //   setIsSubmitting(false);
       // }
 
+      // Send to the CRM. A failure must not block the WhatsApp message.
+      try {
+        const response = await fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(parsedLead.data),
+        });
+        if (!response.ok) console.error("CRM send failed:", response.status);
+      } catch (error) {
+        console.error("CRM send failed:", error);
+      }
+
       const message = [
         waitingList
           ? "Bonjour, je souhaite être inscrit·e sur la liste d’attente de la prochaine session de formation laser auriculaire."

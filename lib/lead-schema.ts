@@ -1,13 +1,28 @@
 import { z } from "zod";
 
-export const nameSchema = z.string().trim().min(2, "Indiquez votre nom.").max(100);
+export const nameSchema = z
+  .string()
+  .trim()
+  .min(2, "Indiquez votre nom.")
+  .max(100);
 export const optionalEmailSchema = z.preprocess(
   (value) => (typeof value === "string" ? value.trim() : value),
-  z.union([z.literal(""), z.string().email("Adresse e-mail invalide.").max(254)]),
+  z.union([
+    z.literal(""),
+    z.string().email("Adresse e-mail invalide.").max(254),
+  ]),
 );
 
-export const professionSchema = z.string().trim().min(2, "Indiquez votre profession.").max(100);
-export const citySchema = z.string().trim().min(2, "Indiquez votre ville.").max(100);
+export const professionSchema = z
+  .string()
+  .trim()
+  .min(2, "Indiquez votre profession.")
+  .max(100);
+export const citySchema = z
+  .string()
+  .trim()
+  .min(2, "Indiquez votre ville.")
+  .max(100);
 export const organizationSchema = z
   .string()
   .trim()
