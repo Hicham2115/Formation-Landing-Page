@@ -120,13 +120,13 @@ export default function ContactFormSection() {
     }, 
   });
 
-  return (
+  return ( 
     <section
       className="mb-16 mt-2 grid gap-8 rounded-[28px] bg-ink px-6 py-9 text-white sm:mb-20 sm:mt-3 sm:px-9 sm:py-12 lg:mb-24 lg:mt-4 lg:grid-cols-[.78fr_1.22fr] lg:gap-14 lg:px-14 lg:py-14"
       id="contact-form"
-      aria-labelledby="contact-form-title"
+      aria-labelledby="contact-form-title" 
     >
-      <div className="flex flex-col items-start">
+      <div className="flex flex-col items-start"> 
         <Label tone="light">CONTACTEZ-NOUS</Label>
         <h2
           className="mt-5 max-w-[12ch] text-4xl font-medium leading-[1.02] tracking-[-.065em] sm:text-5xl lg:text-6xl"
