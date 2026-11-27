@@ -10,10 +10,10 @@ export default function BrandLockup({
   className = "",
 }: BrandLockupProps) {
   return (
-    <span
+    <span 
       className={`inline-flex items-center ${className}`}
-    >
-      <Image
+    > 
+      <Image 
         src={inverse ? "/logo-fia-white.png" : "/logo-fia.jpg"}
         alt="Full International Academy"
         width={1268}
