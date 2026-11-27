@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.addicslaser.com"),
+  metadataBase: new URL("https://training.fullinternationalacademy.com"),
   title: "Formation auriculothérapie laser | Full International Academy",
   description:
     "Formation professionnelle d’une journée en auriculothérapie laser à Mohammedia : programme, matériel, tarif, formatrice et inscription.",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_MA",
-    url: "https://www.addicslaser.com/",
+    url: "https://training.fullinternationalacademy.com/",
     siteName: "Full International Academy",
     title: "Formation auriculothérapie laser | Full International Academy",
     description:
